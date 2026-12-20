@@ -1,31 +1,37 @@
----
-layout: compress
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != "" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="site-title" href="/">{{ site.title }}</a>
+      <nav>
+        {% for item in site.nav %}
+        <a href="{{ item.url }}"{% if page.url == item.url %} class="active"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    </header>
 
-{% include base_path %}
+    <main>
+      {% if page.title and page.title != "" and page.url != "/" %}<h1 class="page-title">{{ page.title }}</h1>{% endif %}
+      {{ content }}
+    </main>
 
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+    <footer class="site-footer">
+      {% assign a = site.author %}
+      <a href="mailto:{{ a.email | strip }}">Email</a> ·
+      <a href="{{ a.googlescholar }}">Google Scholar</a> ·
+      <a href="{{ a.researchgate }}">ResearchGate</a> ·
+      <a href="{{ a.github }}">GitHub</a> ·
+      <a href="{{ a.linkedin }}">LinkedIn</a>
+    </footer>
+  </div>
+</body>
 </html>

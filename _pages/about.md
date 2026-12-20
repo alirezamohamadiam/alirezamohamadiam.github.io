@@ -2,11 +2,18 @@
 permalink: /
 title: ""
 excerpt: "About me"
-author_profile: true
 redirect_from:
   - /about/
   - /about.html
 ---
+
+<div class="profile">
+  <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}">
+  <div>
+    <h1>{{ site.author.name }}</h1>
+    <div class="tagline">{{ site.author.tagline }}</div>
+  </div>
+</div>
 
 I am **Alireza Mohamadi**, an independent researcher who recently completed a B.Sc. in Computer Engineering. My work centers on a single guiding question: *can we trust AI systems to make the right choices when it matters most?*
 

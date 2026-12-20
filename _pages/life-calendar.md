@@ -1,7 +1,5 @@
 ---
-layout: single
 permalink: /life-calendar/
-author_profile: true
 ---
 
 <style>
