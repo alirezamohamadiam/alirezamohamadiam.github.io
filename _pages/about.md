@@ -12,6 +12,7 @@ redirect_from:
   <div>
     <h1>{{ site.author.name }}</h1>
     <div class="tagline">{{ site.author.tagline }}</div>
+    <div class="links"><a href="mailto:{{ site.author.email | strip }}">Email</a><a href="{{ site.author.googlescholar }}">Scholar</a><a href="{{ site.author.github }}">GitHub</a><a href="{{ site.author.linkedin }}">LinkedIn</a><a href="/files/CV.pdf">CV</a></div>
   </div>
 </div>
 
