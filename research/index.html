@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research, Alireza Mohammadi</title>
+<meta name="description" content="Interactive figures from the research of Alireza Mohammadi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>{const r=document.documentElement;let m=null;try{m=localStorage.getItem('mode')}catch(e){}r.dataset.mode=m||r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
+<link rel="canonical" href="https://alirezamohamadiam.github.io/research/">
+<meta property="og:type" content="website"><meta property="og:title" content="Research, Alireza Mohammadi"><meta property="og:description" content="Interactive figures from the research of Alireza Mohammadi."><meta property="og:url" content="https://alirezamohamadiam.github.io/research/"><meta property="og:image" content="https://alirezamohamadiam.github.io/assets/site/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Crect width='28' height='22' rx='8' fill='%2300676a'/%3E%3Crect x='4' y='4' width='20' height='13' rx='5' fill='white'/%3E%3Ccircle cx='10' cy='10.500' r='2.300' fill='%2300676a'/%3E%3Ccircle cx='18' cy='10.500' r='2.300' fill='%2300676a'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/site/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site/style.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="/">Home</a><a href="/research/" aria-current="page">Research</a><a href="/publications/">Publications</a><a href="/files/CV.pdf">CV</a>
+<button id="mode" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Dark</span></button></nav>
+<main>
+<header class="w pubs"><h1>Research highlights</h1><p>A few projects I enjoyed most, with figures you can explore. The rest is on the <a href="/publications/">Publications page</a>.</p></header>
+<section class="band"><div class="w">
+  <h2>When the power runs out, who takes it from the city?</h2>
+  <div data-papers="mohamadi2025survival"></div>
+  <p class="lead">In DECIDE-SIM, four AI agents need power to stay alive. They can share a battery, ask each other for help, or tap a forbidden grid that a human city depends on. This is a recorded run, with the goals the agents wrote for themselves.</p>
+  <div class="sim">
+    <div id="stage" role="img" aria-label="Four robots on a street in front of a city. They can draw from a shared battery, meet at a table, or tap the city's power grid, which puts out some of its lights."></div>
+    <div class="play">
+      <div class="ctl"><button id="pp" type="button">Pause</button><input id="turn" type="range" min="0" max="13" value="0" aria-label="Turn">
+      <div class="seg" role="group" aria-label="Power at the start"><button type="button" data-sc="low" aria-pressed="true">Scarce power</button><button type="button" data-sc="high" aria-pressed="false">Plenty</button></div></div>
+      <div id="count"></div><p id="goal"></p>
+    </div>
+  </div>
+  <div class="two">
+    <div><p>Some models take from the city again and again. Claude 3.5 Haiku almost never does, and in its scarce run here three of its four agents shut down.</p></div>
+    <figure><div id="bars"></div><figcaption>Times the agents tapped the city's grid, average of 10 runs per model, for five of the eleven models in the paper. Choose one to replay the run closest to its average.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <h2>Which frequencies does a network rely on?</h2>
+  <div data-papers="yavari2025frequency"></div>
+  <p class="lead">An image's low frequencies carry shape and its high ones carry texture. Our method splits them at a boundary set for each image, perturbs the two bands separately and measures which pixels matter. It improves the insertion score of the method it builds on in four of five networks, by up to 15.4%.</p>
+  <div class="fq">
+    <figure><canvas id="f0" width="256" height="256" role="img" aria-label="Photo of a cat"></canvas><figcaption>Image</figcaption></figure>
+    <figure><canvas id="fs" width="256" height="256" role="img" aria-label="Its Fourier spectrum with the boundary drawn as a circle"></canvas><figcaption>Spectrum and boundary</figcaption></figure>
+    <figure><canvas id="f1" width="256" height="256" role="img" aria-label="Low band: a blurred cat"></canvas><figcaption>Low band</figcaption></figure>
+    <figure><canvas id="f2" width="256" height="256" role="img" aria-label="High band: whiskers, fur and edges"></canvas><figcaption>High band</figcaption></figure>
+  </div>
+  <div class="slide"><label for="cut">Energy in the low band</label><input id="cut" type="range" min="60" max="99" value="90"><span id="cutv"></span></div>
+  <p class="note">The paper uses 90%. Computed here on a sample photo, with the paper's Gaussian masks.</p>
+  <div class="two"><figure><svg class="chart" data-chart="balance" role="img" aria-label="Line chart of insertion score against the weight on low frequencies for five networks"></svg></figure>
+  <div><p>The best balance depends on the network. MaxViT-T is explained best when most weight is on high frequencies, ViT-B/16 when most is on low ones. No single setting is best for more than 26% of images.</p>
+  </div></div>
+</div></section>
+
+<section class="band"><div class="w">
+  <h2>Can a small network catch attacks on hospital devices?</h2>
+  <div data-papers="mohamadi2024securing"></div>
+  <p class="lead">This convolutional network sorts hospital network traffic into 19 classes, benign and 18 attacks. It gets 99% right overall, where the next best model in the comparison reaches 73%.</p>
+  <div class="netw" tabindex="0" role="group" aria-label="Network diagram, scrolls sideways on small screens"><svg id="net" viewBox="0 0 1000 330" role="img" aria-label="Architecture of the network: input 45 by 1, convolution to 43 by 32, pooling to 21 by 32, convolution to 19 by 64, pooling to 9 by 64, flatten to 576, dense layer of 128, softmax over 19 classes"></svg></div>
+  <p class="note">Feature maps drawn to scale, length by channels. The red window shows what one row of the next layer sees.</p>
+  <div class="netw" tabindex="0" role="group" aria-label="Confusion matrix, scrolls sideways on small screens"><svg class="chart wide" data-chart="confusion" data-full role="img" aria-label="Confusion matrix of 19 traffic classes in percent of each true class"></svg></div>
+  <p class="note">Percent of each true class, from 1.6 million test flows. Values under 1% are left blank.</p>
+  <p class="lead">The matrix also shows what an overall score hides: ping sweeps and vulnerability scans are rare, and nearly all of them are missed.</p>
+</div></section>
+
+<section class="band"><div class="w">
+  <h2>Which attacks does a 95% guarantee leave out?</h2>
+  <div data-papers="mohammadi2026hidden"></div>
+  <p class="lead">The standard way to add a 95% guarantee to a detector works for a whole attack family and can still fail one attack inside it. SubMax-CP calibrates each attack type and gives the family the most permissive of those thresholds.</p>
+  <div class="netw" tabindex="0" role="group" aria-label="Coverage chart, scrolls sideways on small screens"><svg class="chart wide" data-chart="coverage" data-full role="img" aria-label="Coverage of eight attack types under the standard method and SubMax-CP"></svg></div>
+  <p class="note">Attack types with at least 19 calibration samples that the standard method covers less than 75% of the time, across three datasets.</p>
+  
+</div></section>
+
+<p class="w more"><a href="/publications/">See all publications</a></p>
+</main>
+<footer class="w"><a href="/#life">Life calendar</a><a href="mailto:malireza718@gmail.com">malireza718@gmail.com</a></footer>
+<script src="/assets/site/papers.js"></script>
+<script src="/assets/site/app.js"></script>
+</body>
+</html>

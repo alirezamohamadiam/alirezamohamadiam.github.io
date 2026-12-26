@@ -1,8 +1,8 @@
-title: "Alireza Mohamadi"
-description: "Independent researcher in AI safety, alignment and explainability."
+title: "Alireza Mohammadi"
+description: "Research on AI safety, explainable AI and security."
 url: "https://alirezamohamadiam.github.io"
 author:
-  name: "Alireza Mohamadi"
+  name: "Alireza Mohammadi"
   tagline: "Independent Researcher · AI Safety & Alignment"
   avatar: "/images/profile-pic (1).png"
   email: "malireza718@gmail.com"
@@ -13,11 +13,10 @@ author:
   instagram: "https://www.instagram.com/alireza.mohamadiam"
 
 nav:
-  - { title: "About", url: "/" }
+  - { title: "Home", url: "/" }
+  - { title: "Research", url: "/research/" }
   - { title: "Publications", url: "/publications/" }
-  - { title: "News", url: "/news/" }
   - { title: "CV", url: "/files/CV.pdf" }
-  - { title: "Life Calendar", url: "/life-calendar/" }
 
 include: ["_pages"]
 exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, node_modules, vendor]
